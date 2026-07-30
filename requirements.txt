@@ -1,0 +1,12 @@
+fastapi>=0.115,<0.116
+uvicorn[standard]>=0.32,<0.33
+pydantic>=2.7
+
+# Precisa bater com a versão do OpenVINO já compilada na imagem base
+# (openvino/ubuntu22_runtime:2026.0.0). Se trocar a tag no Dockerfile,
+# ajuste aqui também.
+openvino==2026.0.0
+
+huggingface_hub>=0.25
+soundfile>=0.12
+numpy

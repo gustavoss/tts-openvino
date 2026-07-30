@@ -1,0 +1,20 @@
+services:
+  tts-openvino:
+    build: .
+    image: tts-openvino:latest
+    container_name: tts-openvino
+    restart: unless-stopped
+    ports:
+      - "4051:4051"
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      # GID do grupo "render" do HOST (não o do container).
+      # Descubra com: getent group render
+      - "109"
+    volumes:
+      - /mnt/docker/tts-openvino:/data
+    environment:
+      OPENVINO_DEVICE: "CPU"                    # GPU | CPU | AUTO
+      DEFAULT_VOICE: "pt_BR-faber-medium"
+      MODEL_IDLE_TTL_SECONDS: "600"
